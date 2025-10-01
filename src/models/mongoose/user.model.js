@@ -1,4 +1,5 @@
 import { model, Schema } from "mongoose";
+import { AssetModel } from "./asset.model.js";
 
 // TODO: completar relacion embebida y configurar el virtuals para el populate inverso con assets
 
@@ -45,6 +46,18 @@ const UserSchema = new Schema(
   },
   { timestamps: true }
 );
+
+UserSchema.post("findByIdAndUpdate", async function (doc) {
+  if (!doc) return;
+
+  if (doc.deletedAt !== null) {
+    try {
+      await AssetModel.deleteMany({ responsible: doc._id });
+    } catch (err) {
+      console.error("Error eliminando los activos del usuario", err);
+    }
+  }
+});
 
 UserSchema.virtual("assets", {
   ref: "Asset",
