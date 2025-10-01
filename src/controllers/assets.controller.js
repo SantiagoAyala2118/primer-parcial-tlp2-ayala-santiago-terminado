@@ -1,7 +1,16 @@
 import { AssetModel } from "../models/mongoose/asset.model.js";
 
 export const createAsset = async (req, res) => {
-  const { inventoryNumber, description, brand, model, status, acquisitionDate, acquisitionValue, responsible, categories } = req.body
+  const {
+    inventoryNumber,
+    description,
+    brand,
+    model,
+    status,
+    acquisitionDate,
+    acquisitionValue,
+    categories,
+  } = req.body;
   try {
     const userLogged = req.user;
     // TODO: crear asset (usuario autenticado)
@@ -14,8 +23,8 @@ export const createAsset = async (req, res) => {
       acquisitionDate,
       acquisitionValue,
       responsible: userLogged.id,
-      categories
-    })
+      categories,
+    });
     return res.status(201).json({ msg: "Asset creado correctamente" });
   } catch (error) {
     console.log(error);
@@ -26,7 +35,10 @@ export const createAsset = async (req, res) => {
 export const getAllAssets = async (_req, res) => {
   try {
     // TODO: listar assets con el responsible y sus categories (populate) (solo admin)
-    const assets = await AssetModel.find().populate('assets', 'categories');
+    const assets = await AssetModel.find().populate(
+      "responsible",
+      "categories"
+    );
     return res.status(200).json({ data: assets });
   } catch (error) {
     console.log(error);
@@ -38,7 +50,9 @@ export const getMyAssets = async (req, res) => {
   try {
     const userLogged = req.user;
     // TODO: assets con sus categories (populate) del usuario logueado (solo si el usuario logueado es responsible de assets)
-    const myAssets = await AssetModel.find({ responsible: userLogged.id }).populate('responsible')
+    const myAssets = await AssetModel.find({
+      responsible: userLogged.id,
+    }).populate("responsible");
     return res.status(200).json({ data: myAssets });
   } catch (error) {
     return res.status(500).json({ msg: "Error interno del servidor" });

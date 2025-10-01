@@ -21,7 +21,7 @@ export const deleteUser = async (req, res) => {
     await UserModel.findByIdAndUpdate(
       id,
       {
-        $set: { deletedAt: true },
+        $set: { deletedAt: new Date() },
       },
       {
         new: true,
