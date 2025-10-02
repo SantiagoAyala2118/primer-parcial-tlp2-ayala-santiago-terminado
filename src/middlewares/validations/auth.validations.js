@@ -75,7 +75,7 @@ export const registerValidation = [
           return Promise.reject('Ese employee_number ya está en uso')
         }
       } catch (err) {
-        console.error('Error verificando la viabilidad del employee_number')
+        console.error('Error verificando la viabilidad del employee_number',err)
         return Promise.reject('Error verificando la viabilidad del employee_number')
       }
     }),
