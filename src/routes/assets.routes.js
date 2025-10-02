@@ -5,11 +5,12 @@ import {
   getAllAssets,
   getMyAssets,
 } from "../controllers/assets.controller.js";
-import { createAssetValidation } from "../middlewares/validations/asset.validations.js";
-import { validator } from "../middlewares/validator.middleware.js";
 import { authMiddleware } from "../middlewares/auth.middleware.js";
 import { adminMiddleware } from "../middlewares/admin.middleware.js";
 import { responsibleMiddleware } from "../middlewares/responsible.middleware.js";
+
+import { createAssetValidation } from "../middlewares/validations/asset.validations.js";
+import { validator } from "../middlewares/validator.middleware.js";
 
 export const assetRoutes = Router();
 
