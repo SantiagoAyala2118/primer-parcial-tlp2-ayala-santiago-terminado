@@ -1,29 +1,21 @@
+import { matchedData } from "express-validator";
 import { AssetModel } from "../models/mongoose/asset.model.js";
 
 export const createAsset = async (req, res) => {
-  const {
-    inventoryNumber,
-    description,
-    brand,
-    model,
-    status,
-    acquisitionDate,
-    acquisitionValue,
-    categories,
-  } = req.body;
   try {
+    const validatedData = matchedData(req);
     const userLogged = req.user;
     // TODO: crear asset (usuario autenticado)
     const asset = await AssetModel.create({
-      inventoryNumber,
-      description,
-      brand,
-      model,
-      status,
-      acquisitionDate,
-      acquisitionValue,
-      responsible: userLogged.id,
-      categories,
+      inventoryNumber: validatedData.inventoryNumber,
+      description: validatedData.description,
+      brand: validatedData.brand,
+      model: validatedData.status,
+      status: validatedData.status,
+      acquisitionDate: validatedData.acquisitionDate,
+      acquisitionValue: validatedData.acquisitionValue,
+      responsible: userLogged.id, //Se lo asigno automáticamente al usuario logueado
+      categories: validatedData.categories,
     });
     return res.status(201).json({ msg: "Asset creado correctamente" });
   } catch (error) {

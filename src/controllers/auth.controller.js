@@ -1,20 +1,21 @@
 import { comparePassword, hashPassword } from "../helpers/bcrypt.helper.js";
 import { signToken } from "../helpers/jwt.helper.js";
 import { UserModel } from "../models/mongoose/user.model.js";
+import { matchedData } from "express-validator";
 
 export const register = async (req, res) => {
-  const { username, email, password, role, profile } = req.body;
   try {
+    const validatedData = matchedData(req);
     // TODO: crear usuario con password hasheada y profile embebido
 
-    const hashedPassword = await hashPassword(password);
+    const hashedPassword = await hashPassword(validatedData.password);
 
     const user = await UserModel.create({
-      username: username,
-      email: email,
+      username: validatedData.username,
+      email: validatedData.email,
       password: hashedPassword,
-      role: role,
-      profile: profile,
+      role: validatedData.role,
+      profile: validatedData.profile,
     });
 
     return res.status(201).json({ msg: "Usuario registrado correctamente" });
@@ -25,10 +26,11 @@ export const register = async (req, res) => {
 };
 
 export const login = async (req, res) => {
-  const { email, password } = req.body;
+  const { password } = req.body;
   try {
+    const validatedData = matchedData(req);
     // TODO: buscar user, validar password, firmar JWT y setear cookie httpOnly
-    const user = await UserModel.findOne({ email });
+    const user = await UserModel.findOne({ email: validatedData.email });
 
     if (!user) {
       return res.status(404).json({
@@ -51,7 +53,7 @@ export const login = async (req, res) => {
       username: user.username,
       email: user.email,
       password: user.password,
-      role:user.role
+      role: user.role,
     });
 
     res.cookie("token", token, {
